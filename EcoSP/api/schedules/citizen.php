@@ -13,6 +13,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
     exit;
 }
 
+$email = urldecode(basename(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)));
+
 // verificar se o e-mail é válido
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     http_response_code(422);
@@ -62,7 +64,7 @@ $stmt = $pdo->prepare("
         WHERE schedules.citizen_email = ?
         ORDER BY schedules.scheduled_date DESC
 
-")
+");
 
 $stmt->execute([$email]);
 
