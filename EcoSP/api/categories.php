@@ -2,7 +2,7 @@
 
 header("Content-Type: application/json; charset=UTF-8");
 
-require_once __DIR__ . "../conexao.php";
+require_once "../conexao.php";
 
 // Verifica se o método utilizado é GET
 if($_SERVER["REQUEST_METHOD"] !== "GET"){
