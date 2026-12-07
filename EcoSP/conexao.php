@@ -1,7 +1,7 @@
 <?php
 try {
 
-$pdo = new PDO("mysql:host=localhost;dbname=ecosp_db;charset=utf8mb4","root","");
+$pdo = new PDO("mysql:host=localhost;dbname=ecosp_db;port=3307;charset=utf8mb4","root","");
 
 $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
 
