@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/cors.php';
 
 // Sessão do cidadão (session_start): mantém e-mail, nome e pontos já resgatados
 // mesmo que a página seja atualizada. O saldo em si continua vindo do banco.
