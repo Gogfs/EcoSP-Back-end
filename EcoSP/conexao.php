@@ -1,4 +1,3 @@
-
 <?php
 
 // Recupera as configurações do banco pelas variáveis de ambiente.
