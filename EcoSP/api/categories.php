@@ -32,7 +32,7 @@ try {
         JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES
     );
 }
-catch(Trowable $e){
+catch(Throwable $e){
     error_log($e->getMessage());
 
     http_response_code(500);
