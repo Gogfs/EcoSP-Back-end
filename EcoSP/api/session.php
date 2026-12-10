@@ -3,11 +3,19 @@ require_once __DIR__ . '/cors.php';
 
 // Sessão do cidadão (session_start): mantém e-mail, nome e pontos já resgatados
 // mesmo que a página seja atualizada. O saldo em si continua vindo do banco.
+
+// Em HTTPS (o Render fica atrás de proxy, por isso o X-Forwarded-Proto) o cookie
+// precisa ser SameSite=None + Secure; com Lax o navegador descarta o cookie em
+// requisições entre domínios e a sessão "some" no resgate (HTTP 401).
+$https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    || strtolower($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+
 session_set_cookie_params([
     'lifetime' => 0,
     'path' => '/',
+    'secure' => $https,
     'httponly' => true,
-    'samesite' => 'Lax'
+    'samesite' => $https ? 'None' : 'Lax'
 ]);
 session_start();
 
@@ -69,6 +77,14 @@ if (!is_array($dados)) {
 
 // Registra um resgate de recompensa na sessão
 if (($dados['action'] ?? '') === 'redeem') {
+
+    // Se o navegador bloqueou o cookie de terceiros, recupera o cidadão pelo
+    // e-mail enviado junto com o resgate (o saldo continua conferido no banco)
+    $emailResgate = trim($dados['email'] ?? '');
+    if (empty($_SESSION['ecosp_email']) && filter_var($emailResgate, FILTER_VALIDATE_EMAIL)) {
+        $_SESSION['ecosp_email'] = $emailResgate;
+        $_SESSION['ecosp_redeemed'] = 0;
+    }
 
     if (empty($_SESSION['ecosp_email'])) {
         http_response_code(401);
